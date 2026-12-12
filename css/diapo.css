@@ -1,0 +1,161 @@
+/* Tous les algorithmes ne se valent pas — styles de la page (sortis de diapo.html pour la CSP stricte). */
+:root{
+  --ciel:#1D3F7A; --ciel-vif:#2D5BB0; --ciel-pale:#E3EBF7; --fond:#F4F7FB;
+  --encre:#15233F; --douce:#55637C; --trait:#D6DDE8; --signal:#FFC21A;
+  --vert:#2E8B57; --orange:#E07B00; --rouge:#C62828; --or:#B8860B; --orclair:#F8DC7A;
+  --texte:"Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --etroit:"Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono:ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0E1A33}
+#toile{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));
+  background:var(--fond);color:var(--encre);font-family:var(--texte);overflow:hidden;user-select:none;cursor:default}
+
+/* ---------- barre des phases ---------- */
+#barre{position:absolute;top:0;left:0;right:0;height:72px;display:flex;align-items:center;gap:18px;padding:0 24px;background:#fff;border-bottom:1px solid var(--trait);z-index:5}
+#phases{position:relative;flex:1;display:flex;gap:6px;height:46px}
+.phase{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;background:var(--ciel-pale);color:var(--douce);font:600 25px var(--etroit);white-space:nowrap;transition:background-color .3s,color .3s}
+.phase small{font:500 20px var(--etroit);opacity:.85}
+.phase.passee{background:var(--ciel);color:#fff}
+.phase.active{background:var(--signal);color:var(--encre)}
+#maintenant{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;border-radius:2px;background:var(--rouge);display:none}
+#temps{font:600 28px var(--etroit);color:var(--douce);min-width:90px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- diapositives ---------- */
+.diapo{position:absolute;top:72px;left:0;right:0;bottom:0;padding:52px 96px 64px;display:none;flex-direction:column}
+.diapo.active{display:flex}
+.diapo.bleue{background:var(--ciel);color:#fff}
+.titre{font:700 78px/1.02 var(--etroit);color:var(--ciel);margin:0 0 34px}
+.bleue .titre{color:#fff}
+.grand{font:600 56px/1.2 var(--texte);margin:0}
+.texte{font:500 42px/1.32 var(--texte);margin:0}
+.doux{color:var(--douce)}
+.f{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease}
+.f.vu{opacity:1;transform:none}
+#compteur{position:absolute;right:30px;bottom:18px;font:500 22px var(--etroit);color:var(--douce);z-index:4}
+.mot{background:linear-gradient(transparent 58%, rgba(255,194,26,.55) 58%);padding:0 4px}
+
+/* ---------- accueil ---------- */
+.accueil{display:grid;grid-template-columns:1fr 360px;gap:70px;align-items:center;height:100%}
+.accueil h1{font:700 128px/0.95 var(--etroit);margin:0 0 26px}
+.accueil .sous{font:500 38px var(--texte);color:#C9D7F0;margin:0 0 44px}
+.puces{display:flex;flex-wrap:wrap;gap:14px}
+.puces span{font:600 30px var(--texte);background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 24px}
+.qr{background:#fff;border-radius:24px;padding:26px;text-align:center;color:var(--encre)}
+.qr svg{width:100%;height:auto;display:block}
+.qr p{margin:14px 0 0;font:700 32px var(--etroit)}
+.qr small{display:block;font:500 20px var(--texte);color:var(--douce);margin-top:4px}
+.astuce{position:absolute;left:96px;bottom:26px;font:500 22px var(--texte);color:#9FB4DA}
+.astuce kbd,.aide kbd{font:600 20px var(--mono);border:2px solid currentColor;border-radius:6px;padding:0 8px;margin:0 4px}
+
+/* ---------- moitié (accroche) ---------- */
+.moitie{margin-top:36px}
+.m-barre{height:64px;border-radius:14px;background:var(--ciel-pale);overflow:hidden}
+.m-rempli{height:100%;width:100%;background:var(--ciel-vif);border-radius:14px;transition:width .18s linear}
+.m-chiffres{display:flex;justify-content:space-between;margin-top:22px}
+.m-chiffres div{display:flex;flex-direction:column}
+.m-chiffres span{font:700 110px/1 var(--etroit);font-variant-numeric:tabular-nums}
+.m-chiffres small{font:500 32px var(--texte);color:var(--douce)}
+.m-chiffres div:last-child{text-align:right}
+#m-q{color:var(--ciel-vif)}
+
+/* ---------- personnages ---------- */
+.qui{display:grid;grid-template-rows:auto auto;gap:34px}
+.qui-ligne{display:grid;grid-template-columns:1fr 760px;gap:40px;align-items:center}
+.question{font:600 44px/1.25 var(--texte);margin:0}
+.question b{color:var(--ciel)}
+.perso{display:flex;align-items:center;gap:30px;background:#fff;border:2px solid var(--trait);border-radius:24px;padding:20px 30px 20px 20px;box-shadow:0 14px 34px -22px rgba(21,35,63,.6)}
+.perso .icone{position:relative;flex:0 0 170px;height:170px;border-radius:18px;overflow:hidden;background:var(--ciel-pale);box-shadow:inset 0 0 0 2px var(--trait)}
+.perso .icone img{display:block;width:100%;height:100%;object-fit:cover}
+.perso .icone small{position:absolute;left:0;right:0;bottom:0;padding:3px 0 4px;background:rgba(29,63,122,.82);color:#fff;font:500 16px var(--texte);text-align:center}
+.perso .nom{font:700 54px/1 var(--etroit);color:var(--ciel);margin:0}
+.perso .dates{font:500 26px var(--texte);color:var(--douce);margin:6px 0 10px}
+.perso .fait{font:500 30px/1.25 var(--texte);margin:0}
+
+/* ---------- votes ---------- */
+.legende{display:flex;gap:18px;margin-top:auto}
+.v{display:flex;align-items:center;gap:14px;font:600 30px var(--texte);color:#fff;border-radius:14px;padding:12px 22px}
+.v b{font:700 38px var(--texte)}
+.vert{background:var(--vert)} .orange{background:var(--orange)} .rouge{background:var(--rouge)}
+.cartes-vote{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:10px}
+.cv{border-radius:26px;color:#fff;padding:40px 30px;text-align:center}
+.cv b{display:block;font:700 120px/1 var(--texte);margin-bottom:18px}
+.cv span{font:700 46px/1.15 var(--etroit)}
+.reponse{display:inline-flex;align-items:center;gap:18px;font:700 46px var(--etroit);color:#fff;border-radius:16px;padding:12px 28px}
+.reponse b{font:700 52px var(--texte)}
+.raison{font:500 36px/1.3 var(--texte);margin:18px 0 0}
+
+/* ---------- code ---------- */
+.deux{display:grid;grid-template-columns:1fr 330px;gap:60px;align-items:start}
+.code{font:500 46px/1.45 var(--mono);background:#fff;border:2px solid var(--trait);border-left:10px solid var(--ciel);border-radius:18px;padding:26px 36px;margin:0;white-space:pre;color:var(--encre)}
+.code .k{color:var(--ciel-vif);font-weight:700}
+.raison code{font:600 32px var(--mono);background:var(--ciel-pale);border-radius:6px;padding:0 8px}
+
+/* ---------- chronomètre ---------- */
+.chrono{position:relative;width:300px;text-align:center}
+.chrono svg{width:300px;height:300px;transform:rotate(-90deg)}
+.ch-fond{fill:none;stroke:var(--ciel-pale);stroke-width:12}
+.ch-arc{fill:none;stroke:var(--ciel-vif);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .25s linear}
+.ch-temps{position:absolute;left:0;right:0;top:0;height:300px;display:flex;align-items:center;justify-content:center;font:700 92px var(--etroit);font-variant-numeric:tabular-nums;color:var(--encre)}
+.ch-btn{margin-top:12px;font:700 28px var(--texte);background:var(--signal);color:var(--encre);border:0;border-radius:12px;padding:10px 26px;cursor:pointer}
+.chrono.en-cours .ch-btn{background:var(--ciel-pale)}
+.chrono.fini .ch-arc{stroke:var(--rouge)}
+.chrono.fini .ch-temps{color:var(--rouge);animation:clignote 1s steps(2) infinite}
+@keyframes clignote{50%{opacity:.25}}
+
+/* ---------- tuiles ---------- */
+.tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tuile{background:#fff;border:2px solid var(--trait);border-radius:22px;padding:28px 30px}
+.tuile b{display:block;font:700 66px/1 var(--etroit);color:var(--ciel);margin-bottom:10px}
+.tuile span{font:500 36px/1.25 var(--texte)}
+.tuile.role b{font-size:52px}
+
+/* ---------- barres ---------- */
+.groupe-barres{margin-bottom:34px}
+.groupe-barres h3{font:700 44px var(--etroit);margin:0 0 14px;color:var(--ciel)}
+.ligne-barre{display:grid;grid-template-columns:340px 1fr 220px;gap:22px;align-items:center;margin-bottom:12px;font:500 36px var(--texte)}
+.ligne-barre .piste{height:46px;border-radius:12px;background:var(--ciel-pale);overflow:hidden}
+.ligne-barre .rempli{height:100%;border-radius:12px;background:var(--ciel-vif);min-width:8px}
+.ligne-barre .rempli.chaud{background:var(--rouge)}
+.ligne-barre strong{font:700 46px var(--etroit);text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- divers ---------- */
+.liste-etapes{display:grid;gap:26px}
+.etape-ligne{display:flex;align-items:baseline;gap:26px;font:500 44px/1.25 var(--texte)}
+.etape-ligne b{font:700 52px var(--etroit);color:var(--ciel)}
+.encadre{background:#fff;border:2px solid var(--trait);border-left:10px solid var(--signal);border-radius:18px;padding:24px 34px}
+.enorme{font:700 120px/1 var(--etroit);color:var(--ciel)}
+.affirmation{font:600 60px/1.22 var(--texte);background:#fff;border:2px solid var(--trait);border-radius:26px;padding:44px 52px;margin:0}
+.retenir{display:grid;gap:16px}
+.retenir p{font:500 37px/1.3 var(--texte);margin:0;background:#fff;border:2px solid var(--trait);border-radius:18px;padding:14px 28px}
+.retenir b{color:var(--ciel)}
+.trou{display:inline-block;min-width:270px;border-bottom:4px solid var(--ciel);text-align:center;padding:0 6px;line-height:1.1}
+.trou > span{opacity:0;transition:opacity .35s ease}
+.trou.vu{opacity:1;transform:none}
+.trou.vu > span{opacity:1;background:rgba(255,194,26,.55);border-radius:6px;padding:0 8px;font-weight:700}
+.trou.f{opacity:1;transform:none}
+.vol{width:100%;height:auto;display:block}
+.vol .aire{fill:var(--ciel-vif);opacity:.14}
+.vol .trace{fill:none;stroke:var(--ciel-vif);stroke-width:4;stroke-linejoin:round}
+
+/* ---------- écrans superposés ---------- */
+#noir{position:absolute;inset:0;background:#000;display:none;z-index:20}
+#aide{position:absolute;inset:0;background:rgba(14,26,51,.92);color:#fff;display:none;z-index:21;align-items:center;justify-content:center}
+#aide .boite{background:var(--ciel);border-radius:28px;padding:44px 56px;font:500 32px/1.7 var(--texte)}
+#aide h2{font:700 54px var(--etroit);margin:0 0 14px}
+@media (prefers-reduced-motion: reduce){ .f,.m-rempli,.ch-arc,.phase{transition:none} .chrono.fini .ch-temps{animation:none} }
+
+/* ---------- utilitaires : anciens attributs style="" (interdits par la CSP stricte) ----------
+   !important leur garde la priorité d'un attribut style : ils l'emportent sur les autres règles, comme avant. */
+.mt-12{margin-top:12px!important} .mt-30{margin-top:30px!important} .mt-34{margin-top:34px!important}
+.mt-36{margin-top:36px!important} .mt-38{margin-top:38px!important} .mt-40{margin-top:40px!important}
+.mt-44{margin-top:44px!important} .mt-48{margin-top:48px!important}
+.rangee-44{display:flex!important;align-items:center!important;gap:44px!important}
+.calee-debut{align-self:flex-start!important}
+.flex-5{flex:5!important} .flex-6{flex:6!important} .flex-10{flex:10!important} .flex-12{flex:12!important}
+.flex-fixe{flex:none!important} .marge-0{margin:0!important}
+.largeur-0{width:0!important} .largeur-31{width:31.25%!important} .largeur-100{width:100%!important}
+.min-200{min-width:200px!important} .min-470{min-width:470px!important}
+.hauteur-250{height:250px!important}
+.c-rouge{color:var(--rouge)!important} .c-vert{color:var(--vert)!important}
